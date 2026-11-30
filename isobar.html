@@ -52,7 +52,7 @@ button{cursor:pointer}
 /* mixer field */
 .mixer{position:relative;background:var(--field);overflow:hidden}
 #field{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;image-rendering:pixelated}
-.presets{position:absolute;top:28px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:3;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
+.presets{position:absolute;top:28px;left:50%;transform:translateX(-50%);transition:opacity .35s ease,transform .45s cubic-bezier(.22,.8,.24,1);display:flex;gap:8px;z-index:3;max-width:calc(100% - 32px);overflow-x:auto;scrollbar-width:none}
 .presets::-webkit-scrollbar{display:none}
 .pill{flex:none;padding:8px 16px;border:0;border-radius:50px;background:rgba(255,255,255,.16);font:400 12px/normal var(--notch);color:var(--white);white-space:nowrap;transition:background-color .15s,color .15s}
 .pill:hover{background:rgba(255,255,255,.26)}
@@ -68,8 +68,17 @@ button{cursor:pointer}
 
 /* control panel */
 .panel{display:flex;flex-direction:column;min-height:0;padding:29px 30px 30px;background:var(--panel);overflow:hidden;transition:background-color .3s}
-.head{display:flex;align-items:flex-start;justify-content:space-between}
-.keyrow{display:flex;align-items:center;gap:12px;height:34px}
+.panel{position:relative}
+.sheet,.sheet-body{display:contents}   /* on desktop the sheet wrappers don't affect layout */
+.head{display:flex;align-items:center;justify-content:space-between;min-height:34px}
+.keyrow{position:absolute;top:29px;right:30px;display:flex;align-items:center;gap:12px;height:34px}
+/* edit-mix button (mobile only): soft raised pill with mixer faders; on = orange, faders slide */
+.edit-mix{display:none;position:relative;align-items:center;justify-content:center;width:52px;height:32px;padding:0;border:1px solid var(--btn-edge);border-radius:999px;
+  background:linear-gradient(var(--btn-hi),var(--btn-lo));box-shadow:var(--btn-raise);color:#3e3e3e;transition:transform .06s,box-shadow .06s,background .15s,color .15s,border-color .15s}
+.edit-mix:active{transform:translateY(1px)}
+.edit-mix[aria-expanded=true]{transform:translateY(1px);border-color:var(--btn-on-edge);background:linear-gradient(var(--btn-on-hi),var(--btn-on-lo));box-shadow:var(--btn-press);color:#fff}
+.edit-mix .knob{transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.edit-mix[aria-expanded=true] .k1{transform:translateY(-5px)}.edit-mix[aria-expanded=true] .k2{transform:translateY(6px)}.edit-mix[aria-expanded=true] .k3{transform:translateY(-3px)}
 .keysel{position:relative;width:64px;height:32px;border:1px solid var(--btn-edge);border-radius:999px;background:linear-gradient(var(--btn-hi),var(--btn-lo));
   box-shadow:var(--btn-raise);transition:transform .06s,box-shadow .06s}
 .keysel:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.08),0 1px 0 rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.06)}
@@ -121,24 +130,31 @@ button{cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 
-/* phones and tablets: the board fills the whole screen edge to edge, square corners, heat map on top */
+/* phones and tablets: the board fills the screen. The heat map runs down to the DroneMixer header strip;
+   the key and sounds wait below it, behind the pinned play bar, until Edit mix slides the sheet up */
 @media (max-width:1000px){
   .page{padding:0}
-  .board{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(55vh,1fr) auto;height:auto;min-height:100vh;min-height:100dvh;border-radius:0;box-shadow:none}
-  .board::after{display:none}
-  .mixer{height:auto;min-height:55vh;min-height:55dvh}
-  .panel{padding-bottom:32px;overflow:visible}
-  .sounds{flex:none;overflow:visible}
-  .board{overflow:visible}   /* let the transport stick to the screen, not the board */
   body{background:var(--field)}   /* nothing shows around the board on phones and tablets, so keep it all dark */
-  /* play, tempo and master stay pinned to the bottom of the screen while everything above scrolls */
-  .transport{position:sticky;bottom:0;z-index:4;margin:24px -30px -32px;padding:14px 30px calc(14px + env(safe-area-inset-bottom));
-    background:var(--panel);border-top:1px solid rgba(0,0,0,.06);box-shadow:0 -10px 20px -12px rgba(0,0,0,.18)}
+  .board{display:block;height:100vh;height:100dvh;min-height:0;border-radius:0;box-shadow:none;overflow:hidden}
+  .board::after{display:none}
+  .mixer{position:absolute;top:0;left:0;right:0;height:auto;bottom:calc(var(--tbar,139px) + var(--peek,67px))}
+  .panel{position:absolute;inset:0;display:block;padding:0;background:none;overflow:visible;pointer-events:none}
+  .sheet{position:absolute;left:0;right:0;bottom:var(--tbar,139px);z-index:5;display:flex;flex-direction:column;max-height:calc(100% - var(--tbar,139px) - 64px);
+    padding:24px 30px 16px;background:var(--panel);pointer-events:auto;transform:translateY(calc(100% - var(--peek,67px)));
+    transition:transform .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s}
+  .board.mix-open .sheet{transform:none;box-shadow:0 -14px 30px -12px rgba(0,0,0,.4)}
+  .sheet-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+  .keyrow{position:static;margin-top:20px;height:32px}
+  .sounds{flex:1 1 auto;min-height:0;overflow-y:auto;margin-top:20px}
+  .edit-mix{display:inline-flex}
+  .board.mix-open .presets{opacity:0;transform:translate(-50%,-16px);pointer-events:none}
+  .transport{position:absolute;left:0;right:0;bottom:0;z-index:6;margin:0;padding:14px 30px calc(14px + env(safe-area-inset-bottom));pointer-events:auto;
+    background:var(--panel)}
 }
 @media (max-width:480px){
   .sound .t-sound{font-size:12px}   /* sound names easier to read on phones (10px on larger screens) */
-  .panel{padding:24px 18px 28px}
-  .transport{gap:8px;margin:20px -18px -28px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+  .sheet{padding:24px 18px 16px}
+  .transport{gap:8px;padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
   .play,.dial{width:92px;height:92px}
   .play img{width:92px;height:92px}
   .play .pause::before,.play .pause::after{top:32px;height:28px}
@@ -160,20 +176,30 @@ button{cursor:pointer}
     </section>
 
     <aside class="panel" aria-label="Audio mixer">
-      <div class="head">
-        <div>
+      <div class="sheet" id="sheet">
+        <div class="head">
           <h1 class="t-header">DroneMixer</h1>
+          <!-- mobile only: slides the mix controls up over the heat map -->
+          <button class="edit-mix" id="editMix" type="button" aria-expanded="false" aria-controls="sheetBody" aria-label="Edit mix">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M5 3.5v13M10 3.5v13M15 3.5v13" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".5"/>
+              <rect class="knob k1" x="3" y="11" width="4" height="3.2" rx="1.2" fill="currentColor"/>
+              <rect class="knob k2" x="8" y="5" width="4" height="3.2" rx="1.2" fill="currentColor"/>
+              <rect class="knob k3" x="13" y="9" width="4" height="3.2" rx="1.2" fill="currentColor"/>
+            </svg>
+          </button>
         </div>
-        <div class="keyrow">
-          <label class="t-dial" for="root">Key</label>
-          <div class="keysel">
-            <select id="root" class="t-read"></select>
-            <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJOYXZpZ2F0aW9uL0NhcmV0IERvd24iPgo8cGF0aCBpZD0iVkVDVE9SIiBkPSJNMTAuNTc0NCAxMS40NTgzTDE0LjU1ODEgNy40NzQ3M0wxNS40NDE5IDguMzU4NjFMMTEuMDkyMiAxMi43MDgzTDguOTA3NzggMTIuNzA4M0w0LjU1ODA2IDguMzU4NjFMNS40NDE5NCA3LjQ3NDczTDkuNDI1NTUgMTEuNDU4M0wxMC41NzQ0IDExLjQ1ODNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="">
+        <div class="sheet-body" id="sheetBody">
+          <div class="keyrow">
+            <label class="t-dial" for="root">Key</label>
+            <div class="keysel">
+              <select id="root" class="t-read"></select>
+              <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJOYXZpZ2F0aW9uL0NhcmV0IERvd24iPgo8cGF0aCBpZD0iVkVDVE9SIiBkPSJNMTAuNTc0NCAxMS40NTgzTDE0LjU1ODEgNy40NzQ3M0wxNS40NDE5IDguMzU4NjFMMTEuMDkyMiAxMi43MDgzTDguOTA3NzggMTIuNzA4M0w0LjU1ODA2IDguMzU4NjFMNS40NDE5NCA3LjQ3NDczTDkuNDI1NTUgMTEuNDU4M0wxMC41NzQ0IDExLjQ1ODNaIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZmlsbD0iYmxhY2siLz4KPC9nPgo8L3N2Zz4K" width="20" height="20" alt="">
+            </div>
           </div>
+          <ul class="sounds" id="sounds"></ul>
         </div>
       </div>
-
-      <ul class="sounds" id="sounds"></ul>
 
       <div class="transport">
         <div class="dialwrap">
@@ -590,6 +616,16 @@ const masterDial = makeDial($('#master'), { min:0, max:100, value:100, onChange:
 
 /* ---------- wiring ---------- */
 $('#go').addEventListener('click', () => state.running ? stop() : start());
+/* mobile edit-mix sheet: open/close, keep hidden controls out of reach, and size the heat map to the header strip */
+const boardEl = $('#board'), sheetEl = $('#sheet'), sheetBody = $('#sheetBody'), editBtn = $('#editMix'), mobileMQ = matchMedia('(max-width:1000px)');
+const syncSheet = () => { sheetBody.inert = mobileMQ.matches && !boardEl.classList.contains('mix-open'); };
+function setMix(open){ boardEl.classList.toggle('mix-open', open); editBtn.setAttribute('aria-expanded', open); editBtn.setAttribute('aria-label', open ? 'Hide mix controls' : 'Edit mix'); syncSheet(); say(open ? 'Mix controls shown' : 'Mix controls hidden'); }
+editBtn.addEventListener('click', () => setMix(!boardEl.classList.contains('mix-open')));
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && boardEl.classList.contains('mix-open')){ setMix(false); editBtn.focus(); } });
+mobileMQ.addEventListener('change', () => { if (!mobileMQ.matches && boardEl.classList.contains('mix-open')) setMix(false); syncSheet(); });
+function measureSheet(){ if (!mobileMQ.matches) return; const pad = parseFloat(getComputedStyle(sheetEl).paddingTop) || 0;
+  boardEl.style.setProperty('--tbar', $('.transport').offsetHeight + 'px'); boardEl.style.setProperty('--peek', Math.round(pad + $('.head').offsetHeight + 9) + 'px'); }
+new ResizeObserver(measureSheet).observe($('.transport')); mobileMQ.addEventListener('change', measureSheet); measureSheet(); syncSheet();
 $('#labelBtn').addEventListener('click', e => { const on = mixerEl.classList.toggle('labels-on'); e.currentTarget.setAttribute('aria-pressed', on); say(on ? 'Labels shown' : 'Labels hidden'); });
 $('#root').innerHTML = NOTE.map((n, i) => `<option value="${i}">${n}</option>`).join('');
 $('#root').addEventListener('change', e => { state.root = +e.target.value; retune(); });
