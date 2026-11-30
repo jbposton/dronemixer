@@ -1,0 +1,59 @@
+{
+  "title": "Choose the visual world",
+  "question": "The roll assigned Paint Deck. Keep it, take an alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned", "kind": "assigned", "label": "Paint Deck", "kicker": "THE ROLL",
+      "lineage": "paint-store colour fan decks and chip cards",
+      "thesis": "Every sound is a named paint chip; the mix is a wall of colour you rearrange.",
+      "palette": ["#fafaf8", "#16181d", "#3f6f9f", "#e2602d", "#8fb39a", "#6b4fa0"],
+      "materials": ["matte chip card", "numbered swatch strip"],
+      "viewport": "A white card field of colour-disc orbs with chip names, a selected-chip inspector, and a key strip below.",
+      "risk": "Many saturated hues playing at once can clash if the chip colours are not tuned as one set.",
+      "raised": [
+        {"from": "digital-design-canon-warm-consumer-app-surface", "raise": "Saturated colour is reserved for things that sound or can be played; all chrome stays white and ink."},
+        {"from": "pop-culture-shelf-character-goods-catalog", "raise": "Every sound gets a plate: a chip name, a number and a one-line note."}
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html"
+    },
+    {
+      "id": "model-pick", "kind": "pick", "label": "Synoptic Chart", "kicker": "IMPECCABLE’S PICK",
+      "lineage": "shipping-forecast and synoptic weather charts",
+      "thesis": "Each sound is a pressure system; its isobar rings show how far it reaches.",
+      "palette": ["#f2f5f3", "#0f2230", "#2f6f8f", "#c8452f"],
+      "materials": ["contour linework", "chart paper"],
+      "viewport": "A chart field of isobar rings around draggable sources, with a legend table and key strip.",
+      "risk": "Contour rings are familiar from map-themed products and read as costume if the type is timid.",
+      "html": ".impeccable/mocks/decision/model-pick.html"
+    },
+    {"id": "challenger-ikeda", "kind": "challenger", "catalogId": "ikeda-datamatics", "label": "Data-sublime field", "verdict": "declined",
+     "lineage": "Ikeda-style barcode and sine fields", "palette": ["#000000", "#ffffff"], "materials": ["hairline bars", "canvas"],
+     "case": "Loses on clarity: strobing bars fight a calm background-sound task.", "kept": "Total two-ink commitment."},
+    {"id": "challenger-orienteering", "kind": "challenger", "catalogId": "notation-diagram-systems-orienteering-map", "label": "Orienteering Map", "verdict": "declined",
+     "lineage": "ISOM orienteering maps", "palette": ["#ffffff", "#a8651f", "#2e7fc1", "#b0207d"], "materials": ["contour texture", "overprint ink"],
+     "case": "Overlaps the chart pick and fits a navigation task, not mixing.", "kept": "A fixed colour language beneath, one reserved colour above."},
+    {"id": "challenger-consumer", "kind": "challenger", "catalogId": "digital-design-canon-warm-consumer-app-surface", "label": "Warm Consumer App", "verdict": "declined",
+     "lineage": "friendly consumer app cards", "palette": ["#fbf3ea", "#ffffff", "#ff5a36"], "materials": ["soft cards", "action accent"],
+     "case": "Reads as a template; no mechanism of its own for orbs.", "kept": "Colour reserved for what can be pressed."},
+    {"id": "challenger-mascot", "kind": "challenger", "catalogId": "pop-culture-shelf-character-goods-catalog", "label": "Character Catalog", "verdict": "declined",
+     "lineage": "mascot goods catalogs", "palette": ["#fde7ef", "#ffffff", "#ff8fb1"], "materials": ["pastel grid", "keyline"],
+     "case": "Too playful for desk-work focus and ranks items, which the mixer does not.", "kept": "A name and one-line note for every item."},
+    {"id": "challenger-yellow", "kind": "challenger", "catalogId": "wayfinding-cartography-signage-terminal-yellow-wayfinding", "label": "Terminal Yellow Signage", "verdict": "declined",
+     "lineage": "airport sign systems", "palette": ["#ffd400", "#111111", "#ffffff"], "materials": ["sign bands", "pictograms"],
+     "case": "Wayfinding suits a path through choices, not a free mix.", "kept": "One colour reserved for one job."},
+    {"id": "challenger-boarding", "kind": "challenger", "catalogId": "vernacular-ephemera-boarding-pass-and-gate-board", "label": "Gate Board", "verdict": "declined",
+     "lineage": "boarding passes and gate boards", "palette": ["#ffffff", "#1a1a1a", "#e0312b"], "materials": ["tabular grid", "alert colour"],
+     "case": "Ranks by time; a mix has no ordering.", "kept": "Change state that persists until noticed."}
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "canon": true,
+  "canonCard": {
+    "kind": "canon", "label": "The category standard",
+    "thesis": "A dark mixer UI with glowing orbs, played straight.",
+    "palette": ["#0e1017", "#7c5cff", "#e6e8ef"], "materials": ["dark panels", "soft glow"],
+    "viewport": "Dark stage with glowing orbs, a mixer strip and a keyboard.",
+    "risk": "Indistinguishable from other ambient-sound apps by design.",
+    "html": ".impeccable/mocks/decision/canon.html"
+  },
+  "steer": true
+}

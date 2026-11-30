@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# local tooling: machine-specific paths and settings
+.claude/
+.impeccable/hook.cache.json
+
+# Vercel project link (not meant to be shared)
+.vercel/

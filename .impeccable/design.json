@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-23T18:00:00Z",
+  "title": "Design System: Isobar",
+  "extensions": {
+    "colorMeta": {
+      "chart-paper": {"role":"neutral","displayName":"Chart Paper","canonical":"#f1f4f1","tonalRamp":["#0f1411","#252c28","#3d4742","#5d6a64","#8a9690","#b4bdb8","#d8dfdb","#f1f4f1"]},
+      "panel-tint": {"role":"neutral","displayName":"Panel Tint","canonical":"#e8eeea","tonalRamp":["#0e1511","#222b26","#3a4640","#5a6a61","#86978d","#b0c0b7","#d2ddd6","#e8eeea"]},
+      "field-white": {"role":"neutral","displayName":"Field White","canonical":"#ffffff","tonalRamp":["#1a1a1a","#333333","#555555","#7a7a7a","#a0a0a0","#c4c4c4","#e4e4e4","#ffffff"]},
+      "sea-ink": {"role":"neutral","displayName":"Sea Ink","canonical":"#0f2230","tonalRamp":["#050d13","#0f2230","#1d3a50","#2f566f","#4f7893","#7b9db5","#adc4d3","#dbe7ee"]},
+      "sea-ink-soft": {"role":"neutral","displayName":"Soft Sea Ink","canonical":"#3c5262","tonalRamp":["#0f1b24","#1d303d","#2b4252","#3c5262","#587184","#7d95a5","#a9bbc6","#d5dee4"]},
+      "sea-ink-hover": {"role":"neutral","displayName":"Ink Hover","canonical":"#1d3a50","tonalRamp":["#07121b","#10283a","#1d3a50","#305570","#4b7490","#7396ae","#a3bccd","#d3e0e9"]},
+      "isobar-blue": {"role":"primary","displayName":"Isobar Blue","canonical":"#2f6f8f","tonalRamp":["#0b2230","#12384c","#1d5069","#2f6f8f","#4d8ba9","#78aac3","#a7c8da","#d3e2e5"]},
+      "sea-tint": {"role":"neutral","displayName":"Sea Tint","canonical":"#d3e2e5","tonalRamp":["#1c2a2e","#34484e","#546b73","#778f98","#9bb0b8","#b6c9ce","#d3e2e5","#eaf1f3"]},
+      "signal-red": {"role":"secondary","displayName":"Signal Red","canonical":"#c8452f","tonalRamp":["#3a110a","#5f1d12","#8a2c1c","#c8452f","#d9674f","#e68d79","#f0b5a8","#f9dcd5"]},
+      "hairline": {"role":"neutral","displayName":"Hairline","canonical":"#b4c3c6","tonalRamp":["#1d2527","#3b494c","#5a6c70","#7c9094","#b4c3c6","#c8d4d6","#dce5e6","#eef2f3"]},
+      "chart-grid": {"role":"neutral","displayName":"Chart Grid","canonical":"#d3dcdb","tonalRamp":["#1e2423","#3a4443","#586563","#7a8886","#9fadab","#bac6c4","#d3dcdb","#ebf0ef"]},
+      "key-label-ghost": {"role":"neutral","displayName":"Key Label Ghost","canonical":"#9fb3bf","tonalRamp":["#1a252b","#31424c","#4b6070","#677f8e","#869dac","#9fb3bf","#c1d0d8","#e2eaee"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName":"Display","purpose":"Product name only: Barlow Condensed 700, uppercase."},
+      "headline": {"displayName":"Headline","purpose":"Panel headings: Layers, selected source, Pattern, Keys."},
+      "title": {"displayName":"Title","purpose":"Layer names in the legend and source names on the chart."},
+      "body": {"displayName":"Body","purpose":"Prompt, field values, descriptions, numeric readouts with tabular numerals."},
+      "label": {"displayName":"Label","purpose":"Field labels, table headers, axis text, step-row labels."}
+    },
+    "shadows": [
+      {"name":"none","value":"none","purpose":"The system is flat: no drop shadows, glows or blurs."},
+      {"name":"root-key-bar","value":"inset 0 -4px 0 #2f6f8f","purpose":"Blue underline bar marking the root note's white key."},
+      {"name":"playhead-step-inset","value":"inset 0 0 0 1px #0f2230","purpose":"Ink inner line on a written step under the playhead column."}
+    ],
+    "motion": [
+      {"name":"ring-breathe","value":"per-frame, ring radius += source RMS * 5 (max 12px); position eases 16% per frame","purpose":"Sources breathe with their level and glide to new positions."},
+      {"name":"reduced-motion","value":"transitions and animations disabled; ring breathing and glide off; playhead steps","purpose":"Honors prefers-reduced-motion."}
+    ],
+    "breakpoints": [
+      {"name":"tablet","value":"1100px"},
+      {"name":"phone","value":"700px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start / Stop transport control, solid ink.",
+      "html": "<button class=\"ds-btn-primary\">Start</button>",
+      "css": ".ds-btn-primary{height:42px;min-width:96px;padding:0 18px;border:1px solid #0f2230;border-radius:2px;background:#0f2230;color:#f1f4f1;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}.ds-btn-primary:hover{background:#1d3a50}.ds-btn-primary:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined action such as Place sounds; fills sea-tint on hover.",
+      "html": "<button class=\"ds-btn\">Place sounds</button>",
+      "css": ".ds-btn{height:42px;padding:0 18px;border:1px solid #0f2230;border-radius:2px;background:transparent;color:#0f2230;font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}.ds-btn:hover{background:#d3e2e5}.ds-btn:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Prompt Field",
+      "kind": "input",
+      "refersTo": "field-input",
+      "description": "White, ink-bordered text field with a signal-red caret.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Describe a mood, e.g. fireside night\">",
+      "css": ".ds-input{height:42px;width:320px;padding:0 14px;background:#fff;border:1px solid #0f2230;border-radius:2px;font:400 16px Barlow,system-ui,sans-serif;color:#0f2230;caret-color:#c8452f}.ds-input::placeholder{color:#3c5262;opacity:.8}.ds-input:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Layer Legend Row",
+      "kind": "custom",
+      "refersTo": "legend-row-selected",
+      "description": "Hairline-ruled table row with name, kind, hPa readout and mute toggle.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>Layer</th><th>Type</th><th class=\"r\">hPa</th><th class=\"r\">Mute</th></tr></thead><tbody><tr class=\"sel\"><td><button class=\"ds-pick\">Rain</button></td><td class=\"k\">Texture</td><td class=\"r\">1018</td><td class=\"r\"><button class=\"ds-m\" aria-pressed=\"false\">M</button></td></tr></tbody></table>",
+      "css": ".ds-table{width:340px;border-collapse:collapse;color:#0f2230;font:400 14px Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ds-table th{font:600 13px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3c5262;text-align:left;padding:0 0 6px;border-bottom:1px solid #0f2230}.ds-table td{height:29px;padding:0;border-bottom:1px solid #b4c3c6}.ds-table .r{text-align:right}.ds-table .k{color:#3c5262}.ds-table tr.sel td{background:#d3e2e5}.ds-pick{width:100%;height:29px;text-align:left;background:none;border:0;padding:0 6px;font:600 17px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#0f2230;cursor:pointer}.ds-m{width:30px;height:22px;margin-left:auto;display:block;background:none;border:1px solid #0f2230;border-radius:2px;font:600 13px 'Barlow Condensed',sans-serif;color:#0f2230;cursor:pointer}.ds-m[aria-pressed=true]{background:#0f2230;color:#f1f4f1}.ds-pick:focus-visible,.ds-m:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Slider",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Hairline ink track with a bar thumb, with a condensed label and tabular readout.",
+      "html": "<div class=\"ds-ctl\"><label>Level</label><input class=\"ds-range\" type=\"range\" min=\"0\" max=\"100\" value=\"60\"><output>1024 hPa</output></div>",
+      "css": ".ds-ctl{display:grid;grid-template-columns:52px 1fr 70px;align-items:center;gap:8px;width:320px;color:#0f2230}.ds-ctl label{font:600 14px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#3c5262}.ds-ctl output{text-align:right;font:400 14px Barlow,sans-serif;font-variant-numeric:tabular-nums}.ds-range{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0}.ds-range::-webkit-slider-runnable-track{height:1px;background:#0f2230}.ds-range::-webkit-slider-thumb{-webkit-appearance:none;width:8px;height:20px;margin-top:-10px;background:#0f2230;border:0;border-radius:1px}.ds-range::-moz-range-track{height:1px;background:#0f2230}.ds-range::-moz-range-thumb{width:8px;height:20px;background:#0f2230;border:0;border-radius:1px}.ds-range:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Chart Source",
+      "kind": "custom",
+      "refersTo": "",
+      "description": "Signature element: red source dot inside four concentric isobar rings, with condensed name and value line over a paper halo.",
+      "html": "<svg class=\"ds-src\" width=\"260\" height=\"150\" viewBox=\"0 0 260 150\"><g transform=\"translate(70,75)\"><circle class=\"ring\" r=\"15\"/><circle class=\"ring\" r=\"30\"/><circle class=\"ring\" r=\"45\"/><circle class=\"ring\" r=\"60\"/><circle class=\"dot\" r=\"6.5\"/><circle class=\"dotring\" r=\"12\"/><text class=\"lname\" x=\"18\" y=\"-2\">RAIN</text><text class=\"lval\" x=\"18\" y=\"14\">1018 hPa · L 55</text></g></svg>",
+      "css": ".ds-src{background:#f1f4f1}.ds-src .ring{fill:none;stroke:#2f6f8f;stroke-width:1.25}.ds-src .dot{fill:#c8452f}.ds-src .dotring{fill:none;stroke:#0f2230;stroke-width:1.5}.ds-src .lname{font:700 15px 'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.07em;fill:#0f2230;paint-order:stroke;stroke:#f1f4f1;stroke-width:5px;stroke-linejoin:round}.ds-src .lval{font:500 13px Barlow,sans-serif;fill:#3c5262;paint-order:stroke;stroke:#f1f4f1;stroke-width:5px;stroke-linejoin:round}"
+    },
+    {
+      "name": "Step Grid",
+      "kind": "custom",
+      "refersTo": "step-cell",
+      "description": "Pattern cells: white at rest, signal red when written, sea-tint column under the playhead.",
+      "html": "<div class=\"ds-seq\"><button class=\"ds-step\"></button><button class=\"ds-step on\"></button><button class=\"ds-step col\"></button><button class=\"ds-step on col\"></button></div>",
+      "css": ".ds-seq{display:grid;grid-template-columns:repeat(4,30px);gap:3px}.ds-step{height:30px;padding:0;background:#fff;border:1px solid #b4c3c6;border-radius:2px;cursor:pointer}.ds-step:hover{border-color:#0f2230}.ds-step.col{background:#d3e2e5;border-color:#2f6f8f}.ds-step.on{background:#c8452f;border-color:#c8452f}.ds-step.on.col{border-color:#0f2230;box-shadow:inset 0 0 0 1px #0f2230}.ds-step:focus-visible{outline:2px solid #0f2230;outline-offset:2px}"
+    },
+    {
+      "name": "Keyboard",
+      "kind": "custom",
+      "refersTo": "key-white",
+      "description": "White and black keys in ink and white; root note carries a blue bar; pressed keys turn sea-tint or blue.",
+      "html": "<div class=\"ds-keys\"><div class=\"wk\" style=\"left:0;width:33.3%\">z</div><div class=\"wk root\" style=\"left:33.3%;width:33.3%\">x</div><div class=\"wk down\" style=\"left:66.6%;width:33.4%\">c</div><div class=\"bk\" style=\"left:calc(33.3% - 10%);width:20%\">s</div></div>",
+      "css": ".ds-keys{position:relative;height:122px;width:240px}.ds-keys .wk{position:absolute;top:0;bottom:0;background:#fff;border:1px solid #0f2230;border-radius:0 0 3px 3px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:500 12px Barlow,sans-serif;color:#3c5262}.ds-keys .bk{position:absolute;top:0;height:72px;background:#0f2230;border-radius:0 0 3px 3px;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font:500 11px Barlow,sans-serif;color:#9fb3bf}.ds-keys .wk.down{background:#d3e2e5;border-color:#2f6f8f}.ds-keys .bk.down{background:#2f6f8f}.ds-keys .wk.root{box-shadow:inset 0 -4px 0 #2f6f8f}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Synoptic Chart",
+    "overview": "The mix is a weather chart. Each sound is a pressure system drawn as a source dot inside concentric isobar rings; the rings show its reach, and the loop is a forecast you read and edit. The page is chart paper, deep sea-ink linework and type, one sea blue for the rings and the playhead column, and one signal red held back for sources and active steps. The system refuses the dark stage with glowing neon orbs: no dark ground, no glow, no shadows. This is a deliberate first-pass baseline that the author will critique and override.",
+    "keyCharacteristics": [
+      "Cool off-white chart ground, ink for all type and linework, no shadows or glow.",
+      "Condensed uppercase grotesk for labels and headings, regular grotesk for body, tabular numerals everywhere.",
+      "Hairline rules (1px) as the only structural device; 2px radii on controls.",
+      "Red is rare and means one of two things: a source, or a written step.",
+      "Sound state is drawn geometrically (ring radius, ring weight, dash) rather than by color intensity."
+    ],
+    "rules": [
+      {"name":"The Two Reds Rule","body":"Signal red means a source or a written step, nothing else. If a new element needs emphasis, use ink weight or isobar blue; do not spend red.","section":"colors"},
+      {"name":"The One Ink Rule","body":"All type and all linework that matters is sea-ink. Soft ink is for secondary text only; never introduce a third text color.","section":"colors"},
+      {"name":"The Chart Lettering Rule","body":"Anything that names or heads something is condensed, uppercase and tracked. Anything that states a value or a sentence is Barlow with tabular numerals.","section":"typography"},
+      {"name":"The Halo Rule","body":"Text drawn over the chart field gets a paper-colored stroke halo (5-6px, round joins, painted under the fill) instead of a background box.","section":"typography"},
+      {"name":"The No Glow Rule","body":"Nothing glows, blurs or casts a shadow. Activity shows as ring radius breathing with each source's level, stepping to static under reduced motion.","section":"elevation"}
+    ],
+    "dos": [
+      "Do keep the ground chart paper (#f1f4f1) and all linework and type in sea-ink (#0f2230); structure is hairlines, never boxes or shadows.",
+      "Do reserve signal red (#c8452f) for source dots and written steps, and isobar blue (#2f6f8f) for rings and the playhead.",
+      "Do express source state through ring geometry: radius for level, weight for selection, dashing for muted or silent.",
+      "Do set labels and headings in Barlow Condensed uppercase with tracking, and values in Barlow with tabular numerals.",
+      "Do restyle any new native control (button, select, slider, table) in ink and hairlines at a 2px radius.",
+      "Do keep a visible 2px ink focus outline and honor reduced motion by stepping rather than animating rings and playhead."
+    ],
+    "donts": [
+      "Don't use a dark stage, glowing orbs, blur, or soft shadows; the world rejects them.",
+      "Don't spend signal red on chrome, buttons, links or text.",
+      "Don't introduce rounded pills, cards, or filled panels in place of hairline-ruled sections.",
+      "Don't place chart text without its paper halo."
+    ]
+  }
+}
