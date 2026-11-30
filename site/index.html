@@ -176,10 +176,6 @@ button{cursor:pointer}
       <ul class="sounds" id="sounds"></ul>
 
       <div class="transport">
-        <button class="play" id="go" type="button" aria-pressed="false" aria-label="Play">
-          <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMTAiIHZpZXdCb3g9IjAgMCAxMTAgMTEwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iRnJhbWUgNCI+CjxyZWN0IHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiByeD0iNTUiIGZpbGw9IiNFQjVBMzUiLz4KPHBhdGggaWQ9IlBvbHlnb24gMSIgZD0iTTcyLjQ0OTQgNTMuNjI4M0M3My4xMjkzIDU0LjAxMDUgNzMuMTI5MyA1NC45ODk1IDcyLjQ0OTQgNTUuMzcxN0w0Ni45OSA2OS42ODM4QzQ2LjMyMzQgNzAuMDU4NiA0NS41IDY5LjU3NjggNDUuNSA2OC44MTIxTDQ1LjUgNDAuMTg3OUM0NS41IDM5LjQyMzIgNDYuMzIzNCAzOC45NDE0IDQ2Ljk5IDM5LjMxNjJMNzIuNDQ5NCA1My42MjgzWiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" width="100" height="100" alt="">
-          <span class="pause" aria-hidden="true"></span>
-        </button>
         <div class="dialwrap">
           <span class="t-dial" id="tempoLab">Tempo</span>
           <div class="dial" id="tempo" tabindex="0" role="slider" aria-labelledby="tempoLab">
@@ -198,6 +194,10 @@ button{cursor:pointer}
             <img class="dot bl" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjQiIGhlaWdodD0iNCIgdmlld0JveD0iMCAwIDQgNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBpZD0iRWxsaXBzZSAxNSIgY3g9IjIiIGN5PSIyIiByPSIyIiBmaWxsPSIjM0UzRTNFIiBmaWxsLW9wYWNpdHk9IjAuMyIvPgo8L3N2Zz4K" width="4" height="4" alt=""><img class="dot br" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjQiIGhlaWdodD0iNCIgdmlld0JveD0iMCAwIDQgNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBpZD0iRWxsaXBzZSAxNSIgY3g9IjIiIGN5PSIyIiByPSIyIiBmaWxsPSIjM0UzRTNFIiBmaWxsLW9wYWNpdHk9IjAuMyIvPgo8L3N2Zz4K" width="4" height="4" alt="">
           </div>
         </div>
+        <button class="play" id="go" type="button" aria-pressed="false" aria-label="Play">
+          <img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjExMCIgaGVpZ2h0PSIxMTAiIHZpZXdCb3g9IjAgMCAxMTAgMTEwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8ZyBpZD0iRnJhbWUgNCI+CjxyZWN0IHdpZHRoPSIxMTAiIGhlaWdodD0iMTEwIiByeD0iNTUiIGZpbGw9IiNFQjVBMzUiLz4KPHBhdGggaWQ9IlBvbHlnb24gMSIgZD0iTTcyLjQ0OTQgNTMuNjI4M0M3My4xMjkzIDU0LjAxMDUgNzMuMTI5MyA1NC45ODk1IDcyLjQ0OTQgNTUuMzcxN0w0Ni45OSA2OS42ODM4QzQ2LjMyMzQgNzAuMDU4NiA0NS41IDY5LjU3NjggNDUuNSA2OC44MTIxTDQ1LjUgNDAuMTg3OUM0NS41IDM5LjQyMzIgNDYuMzIzNCAzOC45NDE0IDQ2Ljk5IDM5LjMxNjJMNzIuNDQ5NCA1My42MjgzWiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8L3N2Zz4K" width="100" height="100" alt="">
+          <span class="pause" aria-hidden="true"></span>
+        </button>
       </div>
       <p class="sr" id="status" aria-live="polite"></p>
     </aside>

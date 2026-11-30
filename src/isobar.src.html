@@ -175,10 +175,6 @@ button{cursor:pointer}
       <ul class="sounds" id="sounds"></ul>
 
       <div class="transport">
-        <button class="play" id="go" type="button" aria-pressed="false" aria-label="Play">
-          <img src="assets/play.svg" width="100" height="100" alt="">
-          <span class="pause" aria-hidden="true"></span>
-        </button>
         <div class="dialwrap">
           <span class="t-dial" id="tempoLab">Tempo</span>
           <div class="dial" id="tempo" tabindex="0" role="slider" aria-labelledby="tempoLab">
@@ -197,6 +193,10 @@ button{cursor:pointer}
             <img class="dot bl" src="assets/dial-dot.svg" width="4" height="4" alt=""><img class="dot br" src="assets/dial-dot.svg" width="4" height="4" alt="">
           </div>
         </div>
+        <button class="play" id="go" type="button" aria-pressed="false" aria-label="Play">
+          <img src="assets/play.svg" width="100" height="100" alt="">
+          <span class="pause" aria-hidden="true"></span>
+        </button>
       </div>
       <p class="sr" id="status" aria-live="polite"></p>
     </aside>
