@@ -137,9 +137,13 @@ button{cursor:pointer}
   body{background:var(--panel)}   /* behind the board on phones and tablets: the control panel's grey */
   .board{display:block;height:100vh;height:100dvh;min-height:0;border-radius:0;box-shadow:none;overflow:hidden}
   .board::after{display:none}
-  .mixer{position:absolute;top:0;left:0;right:0;height:auto;bottom:calc(var(--tbar,139px) + var(--peek,67px))}
+  .board{background:var(--field)}
+  .mixer{position:absolute;top:0;left:0;right:0;height:auto;bottom:calc(var(--tbar,139px) + var(--peek,67px));
+    transform-origin:50% 0;transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+  /* open: the heat map zooms in (still edge to edge) and lifts so its blobs fill the strip above the sheet */
+  .board.mix-open .mixer{transform:translateY(var(--recede-y,0px)) scale(var(--recede-s,1.2));cursor:pointer}
   .panel{position:absolute;inset:0;display:block;padding:0;background:none;overflow:visible;pointer-events:none}
-  .sheet{position:absolute;top:0;left:0;right:0;bottom:var(--tbar,139px);z-index:5;display:flex;flex-direction:column;   /* full height: open, it covers the screen down to the play bar */
+  .sheet{position:absolute;left:0;right:0;bottom:var(--tbar,139px);z-index:5;display:flex;flex-direction:column;max-height:calc(100% - var(--tbar,139px) - 64px);
     padding:24px 30px 16px;background:var(--panel);pointer-events:auto;transform:translateY(calc(100% - var(--peek,67px)));
     transition:transform .5s cubic-bezier(.22,.8,.24,1),box-shadow .5s}
   .board.mix-open .sheet{transform:none;box-shadow:0 -14px 30px -12px rgba(0,0,0,.4)}
@@ -149,7 +153,7 @@ button{cursor:pointer}
   .edit-mix{display:inline-flex}
   .board.mix-open .presets{opacity:0;transform:translate(-50%,-16px);pointer-events:none}
   .transport{position:absolute;left:0;right:0;bottom:0;z-index:6;margin:0;padding:14px 30px calc(14px + env(safe-area-inset-bottom));pointer-events:auto;
-    background:var(--panel)}
+    background:var(--panel);box-shadow:0 -2px 0 var(--panel)}   /* covers any hairline seam with the sheet above */
 }
 @media (max-width:480px){
   .sound .t-sound{font-size:12px}   /* sound names easier to read on phones (10px on larger screens) */
@@ -628,8 +632,22 @@ $('#go').addEventListener('click', () => state.running ? stop() : start());
 /* mobile edit-mix sheet: open/close, keep hidden controls out of reach, and size the heat map to the header strip */
 const boardEl = $('#board'), sheetEl = $('#sheet'), sheetBody = $('#sheetBody'), editBtn = $('#editMix'), mobileMQ = matchMedia('(max-width:1000px)');
 const syncSheet = () => { sheetBody.inert = mobileMQ.matches && !boardEl.classList.contains('mix-open'); };
-function setMix(open){ boardEl.classList.toggle('mix-open', open); editBtn.setAttribute('aria-expanded', open); editBtn.setAttribute('aria-label', open ? 'Hide mix controls' : 'Edit mix'); syncSheet(); say(open ? 'Mix controls shown' : 'Mix controls hidden'); }
+const RECEDE = 1.2;   /* how far the heat map zooms in while the sheet is open (scaled from the top centre, so it stays full width) */
+function placeRecede(){ /* lift the shrunken field so the blobs' centre sits just above the open sheet's top edge */
+  const vis = SRC.filter(s => s.on); const cy = vis.length ? vis.reduce((a, s) => a + fy(s.lvl), 0) / vis.length : mixerEl.clientHeight / 2;
+  const sheetTop = boardEl.clientHeight - $('.transport').offsetHeight - sheetEl.offsetHeight;
+  boardEl.style.setProperty('--recede-s', RECEDE); boardEl.style.setProperty('--recede-y', Math.round(sheetTop - 28 - RECEDE * cy) + 'px'); }
+/* labels switch off while the sheet is open, and come back as they were when it closes */
+let labelsBeforeMix = null;
+function setLabels(on){ mixerEl.classList.toggle('labels-on', on); $('#labelBtn').setAttribute('aria-pressed', on); }
+function setMix(open){ if (open && mobileMQ.matches) placeRecede();
+  if (open && labelsBeforeMix === null){ labelsBeforeMix = mixerEl.classList.contains('labels-on'); setLabels(false); }
+  else if (!open && labelsBeforeMix !== null){ setLabels(labelsBeforeMix); labelsBeforeMix = null; }
+  boardEl.classList.toggle('mix-open', open); editBtn.setAttribute('aria-expanded', open); editBtn.setAttribute('aria-label', open ? 'Hide mix controls' : 'Edit mix'); syncSheet(); say(open ? 'Mix controls shown' : 'Mix controls hidden'); }
 editBtn.addEventListener('click', () => setMix(!boardEl.classList.contains('mix-open')));
+/* while open, the receded heat map is just a view: a tap anywhere outside the sheet and play bar closes the sheet */
+boardEl.addEventListener('pointerdown', e => { if (!boardEl.classList.contains('mix-open') || e.target.closest('#sheet, .transport')) return;
+  e.preventDefault(); e.stopPropagation(); setMix(false); }, true);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && boardEl.classList.contains('mix-open')){ setMix(false); editBtn.focus(); } });
 mobileMQ.addEventListener('change', () => { if (!mobileMQ.matches && boardEl.classList.contains('mix-open')) setMix(false); syncSheet(); });
 function measureSheet(){ if (!mobileMQ.matches) return; const pad = parseFloat(getComputedStyle(sheetEl).paddingTop) || 0;
