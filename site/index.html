@@ -119,6 +119,7 @@ button{cursor:pointer}
 .dialwrap{display:flex;flex-direction:column;align-items:center;gap:12px;width:100px}
 .dialwrap .t-dial{display:block;line-height:1;text-align:center}
 .dial{position:relative;width:100px;height:100px;flex:none;cursor:ns-resize;touch-action:none;border-radius:50%}
+@media (pointer:coarse){.dial{cursor:grab}}
 .dial .face{position:absolute;inset:0;border-radius:50%;background:linear-gradient(#4d4d4d,#3e3e3e 50%,#2e2e2e);overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -2px 4px rgba(0,0,0,.35),0 3px 0 rgba(0,0,0,.28),0 6px 14px rgba(0,0,0,.16)}
 .dial .needle{position:absolute;inset:0;transition:transform .05s linear}
@@ -599,8 +600,17 @@ function makeDial(el, { min, max, step = 1, big = 10, value, fmt = v => v, onCha
     needle.style.transform = `rotate(${-135 + (v - min) / (max - min) * 270}deg)`; out.textContent = fmt(v);
     el.setAttribute('aria-valuenow', v); el.setAttribute('aria-valuetext', String(fmt(v))); if (!silent) onChange(v); };
   el.addEventListener('pointerdown', e => { e.preventDefault(); el.focus({ preventScroll:true }); el.setPointerCapture(e.pointerId);
-    const y0 = e.clientY, v0 = v;
-    const mv = ev => set(v0 + (y0 - ev.clientY) / 160 * (max - min));
+    const y0 = e.clientY, v0 = v, r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    /* finger (touch): turn it like a real knob — the value follows the angle swept around the dial's centre,
+       relative to where the finger landed, so it never jumps; the dial's 270° sweep covers the full range.
+       mouse/pen: drag up and down as before */
+    const ang = ev => Math.atan2(ev.clientX - cx, cy - ev.clientY) * 180 / Math.PI;   /* 0° = up, clockwise positive */
+    let last = ang(e), acc = v0;
+    const mv = e.pointerType === 'touch'
+      ? ev => { if (Math.hypot(ev.clientX - cx, ev.clientY - cy) < 8) return;   /* too close to the centre to read a direction */
+          const a = ang(ev); let d = a - last; if (d > 180) d -= 360; else if (d < -180) d += 360; last = a;
+          acc = clamp(acc + d / 270 * (max - min), min, max); set(acc); }
+      : ev => set(v0 + (y0 - ev.clientY) / 160 * (max - min));
     const up = () => { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); };
     el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); });
   el.addEventListener('wheel', e => { e.preventDefault(); set(v + (e.deltaY < 0 ? step : -step) * (e.shiftKey ? big : 1)); }, { passive:false });
